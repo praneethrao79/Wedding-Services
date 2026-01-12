@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Login - WeddingBliss</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">💍 WeddingBliss</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Back to Home</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <input type="checkbox" id="darkModeToggle" class="toggle-checkbox">
+                <label for="darkModeToggle" class="toggle-label">
+                    <span class="toggle-inner">
+                        <span class="toggle-switch"></span>
+                    </span>
+                    <span class="toggle-icon">☀️</span>
+                    <span class="toggle-icon">🌙</span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showVendorTab('vendorLogin')">Vendor Login</button>
+                <button class="auth-tab" onclick="showVendorTab('vendorRegister')">Register as Vendor</button>
+            </div>
+
+            <!-- Vendor Login -->
+            <div id="vendorLogin" class="auth-form active">
+                <h2>Vendor Login</h2>
+                <p class="form-subtitle">Access your vendor dashboard</p>
+                <form id="vendorLoginForm">
+                    <div class="form-group">
+                        <label for="vendorEmail">Email Address</label>
+                        <input type="email" id="vendorEmail" required placeholder="vendor@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="vendorPassword">Password</label>
+                        <input type="password" id="vendorPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+            </div>
+
+            <!-- Vendor Registration -->
+            <div id="vendorRegister" class="auth-form">
+                <h2>Register as Service Provider</h2>
+                <p class="form-subtitle">Join WeddingBliss as a service provider</p>
+                <form id="vendorRegisterForm">
+                    <div class="form-group">
+                        <label for="businessName">Business/Individual Name</label>
+                        <input type="text" id="businessName" required placeholder="Your business name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceType">Service Type</label>
+                        <select id="serviceType" required>
+                            <option value="">Select Service</option>
+                            <option value="photography">Photography & Videography</option>
+                            <option value="priests">Religious Services (Priests)</option>
+                            <option value="decoration">Decoration & Event Design</option>
+                            <option value="venue">Convention Hall/Venue</option>
+                            <option value="makeup">Makeup & Styling</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vendorFirstName">Contact Person First Name</label>
+                            <input type="text" id="vendorFirstName" required placeholder="First name">
+                        </div>
+                        <div class="form-group">
+                            <label for="vendorLastName">Contact Person Last Name</label>
+                            <input type="text" id="vendorLastName" required placeholder="Last name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vendorRegEmail">Email Address</label>
+                        <input type="email" id="vendorRegEmail" required placeholder="business@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vendorPhone">Phone Number</label>
+                        <input type="tel" id="vendorPhone" required placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vendorLocation">Operating Location(s)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox">
+                                <input type="checkbox" name="vendorLocation" value="warangal"> Warangal
+                            </label>
+                            <label class="checkbox">
+                                <input type="checkbox" name="vendorLocation" value="hanamkonda"> Hanamkonda
+                            </label>
+                            <label class="checkbox">
+                                <input type="checkbox" name="vendorLocation" value="kazipet"> Kazipet
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Years of Experience</label>
+                        <input type="number" id="experience" required placeholder="e.g., 5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pricing">Your Pricing (₹)</label>
+                        <input type="number" id="pricing" required placeholder="e.g., 25000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Service Description</label>
+                        <textarea id="description" rows="4" required placeholder="Describe your services, specialties, and what makes you unique..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portfolio">Portfolio/Website URL (Optional)</label>
+                        <input type="url" id="portfolio" placeholder="https://yourwebsite.com">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vendorRegPassword">Password</label>
+                            <input type="password" id="vendorRegPassword" required placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label for="vendorConfirmPassword">Confirm Password</label>
+                            <input type="password" id="vendorConfirmPassword" required placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <label class="checkbox">
+                        <input type="checkbox" required> I agree to vendor Terms & Conditions
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-full">Register as Vendor</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendor Dashboard -->
+    <section id="vendorDashboard" class="dashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Vendor Dashboard - <span id="vendorBusinessName">Business</span></h2>
+                <button class="btn-logout" onclick="vendorLogout()">Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Availability Management -->
+                <div class="dashboard-card">
+                    <h3>📅 Manage Availability</h3>
+                    <form id="availabilityForm">
+                        <div class="form-group">
+                            <label for="availableDate">Block/Unblock Date</label>
+                            <input type="date" id="availableDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <div class="radio-group">
+                                <label class="radio">
+                                    <input type="radio" name="availability" value="available" checked> Available
+                                </label>
+                                <label class="radio">
+                                    <input type="radio" name="availability" value="blocked"> Blocked
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Update Availability</button>
+                    </form>
+                    
+                    <div class="calendar-view">
+                        <h4>Availability Calendar</h4>
+                        <div id="availabilityCalendar"></div>
+                    </div>
+                </div>
+
+                <!-- Booking Requests -->
+                <div class="dashboard-card">
+                    <h3>📬 Booking Requests</h3>
+                    <div id="vendorBookingsList" class="bookings-list">
+                        <p class="no-data">No booking requests yet.</p>
+                    </div>
+                </div>
+
+                <!-- Profile Management -->
+                <div class="dashboard-card">
+                    <h3>⚙️ Profile Settings</h3>
+                    <form id="vendorProfileForm">
+                        <div class="form-group">
+                            <label for="updatePricing">Update Pricing (₹)</label>
+                            <input type="number" id="updatePricing" placeholder="25000">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateDescription">Update Description</label>
+                            <textarea id="updateDescription" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-full">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 WeddingBliss. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="vendor.js"></script>
+</body>
+</html>

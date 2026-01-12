@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - WeddingBliss</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navbar (reuse style from main site) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">💍 WeddingBliss</a></h1>
+                <p class="tagline">Admin Panel</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Back to Website</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <input type="checkbox" id="darkModeToggle" class="toggle-checkbox">
+                <label for="darkModeToggle" class="toggle-label">
+                    <span class="toggle-inner">
+                        <span class="toggle-switch"></span>
+                    </span>
+                    <span class="toggle-icon">☀️</span>
+                    <span class="toggle-icon">🌙</span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Auth Section -->
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showAdminTab('adminLogin')">Admin Login</button>
+            </div>
+
+            <!-- Admin Login Form -->
+            <div id="adminLogin" class="auth-form active">
+                <h2>Admin Login</h2>
+                <p class="form-subtitle">Sign in to manage customers, vendors & bookings</p>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminEmail">Admin Email</label>
+                        <input type="email" id="adminEmail" required placeholder="admin@weddingbliss.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" required placeholder="••••••••">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox"> Remember me
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login as Admin</button>
+                    <p class="demo-note">
+                        Demo credentials: <strong>admin@weddingbliss.com</strong> / <strong>admin123</strong>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard (hidden until login) -->
+    <section id="adminDashboard" class="dashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard - <span id="adminName">Super Admin</span></h2>
+                <button class="btn-logout" onclick="adminLogout()">Logout</button>
+            </div>
+
+            <!-- High level stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <p id="statCustomers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Vendors</h3>
+                    <p id="statVendors">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Bookings</h3>
+                    <p id="statBookings">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Revenue (20% advance)</h3>
+                    <p id="statRevenue">₹0</p>
+                </div>
+            </div>
+
+            <!-- Main content grid -->
+            <div class="dashboard-grid">
+                <!-- Customers List -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>👤 Customers</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Location</th>
+                                    <th>Wedding Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                        <p class="no-data" id="customersEmpty">No customers registered yet.</p>
+                    </div>
+                </div>
+
+                <!-- Vendors List -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>🏪 Vendors</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Business</th>
+                                    <th>Service</th>
+                                    <th>Locations</th>
+                                    <th>Experience</th>
+                                    <th>Pricing</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vendorsTableBody">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                        <p class="no-data" id="vendorsEmpty">No vendors registered yet.</p>
+                    </div>
+                </div>
+
+                <!-- Bookings List -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>📅 Bookings</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Location</th>
+                                    <th>Services</th>
+                                    <th>Advance</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                        <p class="no-data" id="bookingsEmpty">No bookings yet.</p>
+                    </div>
+                </div>
+
+                <!-- Basic Service Settings (just UI) -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>⚙️ Service Settings</h3>
+                    </div>
+                    <form id="serviceSettingsForm">
+                        <div class="form-group">
+                            <label for="advancePercentage">Advance Payment Percentage</label>
+                            <input type="number" id="advancePercentage" min="0" max="100" value="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="currency">Currency</label>
+                            <select id="currency">
+                                <option value="INR">INR (₹)</option>
+                                <option value="USD">USD ($)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-full">Save Settings</button>
+                        <p class="small-note">These are frontend demo settings. Connect them to backend in production.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 WeddingBliss. Admin Panel.</p>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>

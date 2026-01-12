@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login - WeddingBliss</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">💍 WeddingBliss</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Back to Home</a></li>
+            </ul>
+            <!-- Dark Mode Toggle -->
+            <div class="theme-toggle">
+                <input type="checkbox" id="darkModeToggle" class="toggle-checkbox">
+                <label for="darkModeToggle" class="toggle-label">
+                    <span class="toggle-inner">
+                        <span class="toggle-switch"></span>
+                    </span>
+                    <span class="toggle-icon">☀️</span>
+                    <span class="toggle-icon">🌙</span>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showTab('login')">Login</button>
+                <button class="auth-tab" onclick="showTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login" class="auth-form active">
+                <h2>Welcome Back!</h2>
+                <p class="form-subtitle">Login to manage your wedding bookings</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register" class="auth-form">
+                <h2>Create Account</h2>
+                <p class="form-subtitle">Start planning your dream wedding</p>
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" required placeholder="First name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" required placeholder="Last name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label for="weddingDate">Expected Wedding Date</label>
+                        <input type="date" id="weddingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Preferred Location</label>
+                        <select id="location" required>
+                            <option value="">Select Location</option>
+                            <option value="warangal">Warangal</option>
+                            <option value="hanamkonda">Hanamkonda</option>
+                            <option value="kazipet">Kazipet</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" required placeholder="••••••••">
+                        </div>
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox" required> I agree to Terms & Conditions
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Dashboard (Hidden until login) -->
+    <section id="customerDashboard" class="dashboard" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="customerName">Customer</span>!</h2>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Booking Section -->
+                <div class="dashboard-card">
+                    <h3>📅 Book Services</h3>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label>Select Services (Multiple)</label>
+                            <div class="service-checkboxes">
+                                <label class="checkbox-service">
+                                    <input type="checkbox" name="service" value="photography" data-price="25000">
+                                    Photography & Videography - ₹25,000
+                                </label>
+                                <label class="checkbox-service">
+                                    <input type="checkbox" name="service" value="priests" data-price="5000">
+                                    Priests & Religious Services - ₹5,000
+                                </label>
+                                <label class="checkbox-service">
+                                    <input type="checkbox" name="service" value="decoration" data-price="35000">
+                                    Decoration & Themes - ₹35,000
+                                </label>
+                                <label class="checkbox-service">
+                                    <input type="checkbox" name="service" value="venue" data-price="50000">
+                                    Convention Hall - ₹50,000
+                                </label>
+                                <label class="checkbox-service">
+                                    <input type="checkbox" name="service" value="makeup" data-price="15000">
+                                    Makeup & Styling - ₹15,000
+                                </label>
+                                <label class="checkbox-service featured-service">
+                                    <input type="checkbox" name="service" value="package" data-price="97500">
+                                    Complete Package (25% OFF) - ₹97,500
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingDate">Select Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingLocation">Location</label>
+                            <select id="bookingLocation" required>
+                                <option value="">Select Location</option>
+                                <option value="warangal">Warangal</option>
+                                <option value="hanamkonda">Hanamkonda</option>
+                                <option value="kazipet">Kazipet</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guestCount">Expected Guest Count</label>
+                            <input type="number" id="guestCount" placeholder="e.g., 500" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests</label>
+                            <textarea id="specialRequests" rows="3" placeholder="Any specific requirements..."></textarea>
+                        </div>
+
+                        <div class="pricing-summary">
+                            <div class="price-row">
+                                <span>Total Amount:</span>
+                                <span id="totalAmount">₹0</span>
+                            </div>
+                            <div class="price-row advance">
+                                <span>20% Advance Payment:</span>
+                                <span id="advanceAmount">₹0</span>
+                            </div>
+                            <div class="price-row remaining">
+                                <span>Remaining (Pay on event):</span>
+                                <span id="remainingAmount">₹0</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-full" onclick="checkAvailability()">
+                            Check Availability
+                        </button>
+                        <button type="submit" class="btn btn-success btn-full" id="proceedPayment" style="display: none;">
+                            Proceed to Payment (20% Advance)
+                        </button>
+                    </form>
+                </div>
+
+                <!-- My Bookings -->
+                <div class="dashboard-card">
+                    <h3>📋 My Bookings</h3>
+                    <div id="bookingsList" class="bookings-list">
+                        <p class="no-data">No bookings yet. Start by booking your first service!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 WeddingBliss. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="customer.js"></script>
+</body>
+</html>

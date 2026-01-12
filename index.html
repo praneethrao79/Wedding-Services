@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeddingBliss - Complete Wedding Services | Warangal, Hanamkonda, Kazipet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>💍 WeddingBliss</h1>
+                <p class="tagline">Complete Wedding Solutions</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="customer-login.html" class="btn-login">Customer Login</a></li>
+                <li><a href="vendor-login.html" class="btn-vendor">Vendor Login</a></li>
+                <li><a href="admin.html" class="btn-login">Admin Login</a></li>
+            </ul>
+            <!-- Dark Mode Toggle -->
+            <div class="theme-toggle">
+                <input type="checkbox" id="darkModeToggle" class="toggle-checkbox">
+                <label for="darkModeToggle" class="toggle-label">
+                    <span class="toggle-inner">
+                        <span class="toggle-switch"></span>
+                    </span>
+                    <span class="toggle-icon">☀️</span>
+                    <span class="toggle-icon">🌙</span>
+                </label>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <!-- Gradient Base with Moon and Beach Theme -->
+            <div class="hero-bg-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%); background-size: 400% 400%; position: absolute; width: 100%; height: 100%; animation: bgGradient 15s ease infinite; opacity: 1;"></div>
+            
+            <!-- Night Sky with Moon -->
+            <div class="hero-bg-image" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 600%22><defs><radialGradient id=%22moonGrad%22><stop offset=%2270%25%22 stop-color=%22%23fef3c7%22/><stop offset=%22100%25%22 stop-color=%22%23fcd34d%22/></radialGradient></defs><rect fill=%22%23001f3f%22 width=%221200%22 height=%22600%22/><circle cx=%22950%22 cy=%22120%22 r=%22100%22 fill=%22url(%23moonGrad)%22/><path fill=%22%23a855f7%22 opacity=%220.4%22 d=%22M0 400 Q300 350 600 380 T1200 400 L1200 600 L0 600 Z%22/><path fill=%22%2310b981%22 opacity=%220.3%22 d=%22M0 480 Q400 450 800 470 T1200 480 L1200 600 L0 600 Z%22/></svg>'); background-size: cover; background-position: center;"></div>
+            
+            <!-- Sunset Beach Scene -->
+            <div class="hero-bg-image" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 600%22><defs><linearGradient id=%22sunsetGrad%22 x1=%220%25%22 y1=%220%25%22 x2=%220%25%22 y2=%22100%25%22><stop offset=%220%25%22 stop-color=%22%23ec4899%22/><stop offset=%2225%25%22 stop-color=%22%23f59e0b%22/><stop offset=%2250%25%22 stop-color=%22%23fbbf24%22/><stop offset=%22100%25%22 stop-color=%22%2306b6d4%22/></linearGradient></defs><rect fill=%22url(%23sunsetGrad)%22 width=%221200%22 height=%22600%22/><circle cx=%22600%22 cy=%22150%22 r=%2280%22 fill=%22%23ff6b6b%22 opacity=%220.8%22/><path fill=%22%2310b981%22 opacity=%220.5%22 d=%22M0 350 Q200 320 400 340 Q600 360 800 340 Q1000 320 1200 350 L1200 600 L0 600 Z%22/><path fill=%22%2306b6d4%22 opacity=%220.6%22 d=%22M0 420 Q300 390 600 410 Q900 430 1200 420 L1200 600 L0 600 Z%22/></svg>'); background-size: cover; background-position: center;"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Your Dream Wedding Starts Here</h1>
+            <p class="hero-subtitle">Serving Warangal, Hanamkonda & Kazipet with Premium Wedding Services</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services</a>
+                <a href="customer-login.html" class="btn btn-secondary">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Premium Services</h2>
+            <p class="section-subtitle">Everything you need for your perfect wedding day</p>
+            
+            <div class="services-grid">
+                <!-- Photography Service -->
+                <div class="service-card" data-service="photography">
+                    <div class="service-icon">📸</div>
+                    <h3>Photography & Videography</h3>
+                    <p>Capture every precious moment with our professional photographers and cinematographers</p>
+                    <ul class="service-features">
+                        <li>Pre-wedding shoots</li>
+                        <li>Full-day coverage</li>
+                        <li>Drone videography</li>
+                        <li>Same-day edits</li>
+                    </ul>
+                    <button class="btn-service" onclick="openServiceModal('photography')">View Details</button>
+                </div>
+
+                <!-- Priests Service -->
+                <div class="service-card" data-service="priests">
+                    <div class="service-icon">🕉️</div>
+                    <h3>Priests & Religious Services</h3>
+                    <p>Experienced priests for traditional Hindu, Christian, and Muslim ceremonies</p>
+                    <ul class="service-features">
+                        <li>Multi-religion support</li>
+                        <li>Traditional rituals</li>
+                        <li>Muhurtham consultation</li>
+                        <li>Chanting services</li>
+                    </ul>
+                    <button class="btn-service" onclick="openServiceModal('priests')">View Details</button>
+                </div>
+
+                <!-- Decoration Service -->
+                <div class="service-card" data-service="decoration">
+                    <div class="service-icon">🎨</div>
+                    <h3>Decoration & Themes</h3>
+                    <p>Transform your venue with stunning decor matching your wedding theme</p>
+                    <ul class="service-features">
+                        <li>Custom themes</li>
+                        <li>Floral arrangements</li>
+                        <li>Stage decoration</li>
+                        <li>Lighting design</li>
+                    </ul>
+                    <button class="btn-service" onclick="openServiceModal('decoration')">View Details</button>
+                </div>
+
+                <!-- Convention Hall Service -->
+                <div class="service-card" data-service="venue">
+                    <div class="service-icon">🏛️</div>
+                    <h3>Convention Halls & Venues</h3>
+                    <p>Premium banquet halls and outdoor venues across tri-cities</p>
+                    <ul class="service-features">
+                        <li>AC/Non-AC halls</li>
+                        <li>500-2000 capacity</li>
+                        <li>Catering facilities</li>
+                        <li>Parking available</li>
+                    </ul>
+                    <button class="btn-service" onclick="openServiceModal('venue')">View Details</button>
+                </div>
+
+                <!-- Makeup Artists Service -->
+                <div class="service-card" data-service="makeup">
+                    <div class="service-icon">💄</div>
+                    <h3>Makeup & Styling</h3>
+                    <p>Professional makeup artists and stylists for bride, groom, and family</p>
+                    <ul class="service-features">
+                        <li>Bridal makeup</li>
+                        <li>Groom styling</li>
+                        <li>Hair styling</li>
+                        <li>Mehendi artists</li>
+                    </ul>
+                    <button class="btn-service" onclick="openServiceModal('makeup')">View Details</button>
+                </div>
+
+                <!-- Complete Package -->
+                <div class="service-card featured" data-service="package">
+                    <div class="service-badge">Most Popular</div>
+                    <div class="service-icon">⭐</div>
+                    <h3>Complete Wedding Package</h3>
+                    <p>All-inclusive package with significant savings on bundled services</p>
+                    <ul class="service-features">
+                        <li>All services included</li>
+                        <li>25% discount</li>
+                        <li>Dedicated coordinator</li>
+                        <li>Flexible scheduling</li>
+                    </ul>
+                    <button class="btn-service" onclick="openServiceModal('package')">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="locations">
+        <div class="container">
+            <h2 class="section-title">We Serve Tri-Cities</h2>
+            <div class="locations-grid">
+                <div class="location-card">
+                    <h3>📍 Warangal</h3>
+                    <p>Covering all areas including Kazipet Road, Station Road, and surrounding localities</p>
+                </div>
+                <div class="location-card">
+                    <h3>📍 Hanamkonda</h3>
+                    <p>Serving Hanamkonda district including Subedari, Kishanpura, and nearby areas</p>
+                </div>
+                <div class="location-card">
+                    <h3>📍 Kazipet</h3>
+                    <p>Full coverage of Kazipet including railway areas and industrial zones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="about" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Register as a customer and complete your profile</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Choose Services</h3>
+                    <p>Browse and select the wedding services you need</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Check Availability</h3>
+                    <p>View available dates and select your preferred date</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Pay 20% Advance</h3>
+                    <p>Secure your booking with a 20% advance payment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Plan Your Dream Wedding?</h2>
+            <p>Book your services today with just 20% advance payment</p>
+            <a href="customer-login.html" class="btn btn-primary btn-large">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>WeddingBliss</h3>
+                    <p>Your trusted partner for complete wedding solutions in Warangal, Hanamkonda, and Kazipet.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="customer-login.html">Customer Login</a></li>
+                        <li><a href="vendor-login.html">Vendor Registration</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>📞 +91 9876543210</p>
+                    <p>📧 info@weddingbliss.com</p>
+                    <p>📍 Warangal, Telangana</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 WeddingBliss. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
